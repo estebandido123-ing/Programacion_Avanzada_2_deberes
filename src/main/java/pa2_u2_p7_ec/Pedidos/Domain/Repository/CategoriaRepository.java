@@ -1,5 +1,8 @@
 package pa2_u2_p7_ec.Pedidos.Domain.Repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Categoria;
 
 public interface CategoriaRepository {
@@ -11,5 +14,9 @@ public interface CategoriaRepository {
     public void update(Categoria categoria);
 
     public void delete(Integer id);
+
+    public Optional<Categoria> readByNombre(String nombre);
+
+    public List<Categoria> readAll();
 }
 

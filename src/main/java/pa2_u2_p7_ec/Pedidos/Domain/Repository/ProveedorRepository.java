@@ -1,5 +1,8 @@
 package pa2_u2_p7_ec.Pedidos.Domain.Repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Proveedor;
 
 public interface ProveedorRepository {
@@ -11,4 +14,8 @@ public interface ProveedorRepository {
     public void update(Proveedor proveedor);
 
     public void delete(Integer id);
+
+    public Optional<Proveedor> readByRuc(String ruc);
+
+    public List<Proveedor> readAll();
 }

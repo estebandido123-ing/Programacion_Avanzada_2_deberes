@@ -1,9 +1,14 @@
 package pa2_u2_p7_ec.Pedidos.Infraestructure.Persistence.Repository;
 
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Categoria;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.CategoriaRepository;
 
@@ -34,6 +39,22 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
         this.entityManager.remove(categoria);
     }
 
+    @Override
+    public Optional<Categoria> readByNombre(String nombre) {
+        try {
+            TypedQuery<Categoria> query = this.entityManager.createQuery(
+                    "SELECT c FROM Categoria c WHERE c.nombre = :nombreVariable", Categoria.class);
+            query.setParameter("nombreVariable", nombre);
+            return Optional.of(query.getSingleResult());
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
 
+    @Override
+    public List<Categoria> readAll() {
+        TypedQuery<Categoria> query = this.entityManager.createQuery("SELECT c FROM Categoria c", Categoria.class);
+        return query.getResultList();
+    }
     
 }

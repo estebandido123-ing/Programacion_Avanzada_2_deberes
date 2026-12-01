@@ -1,9 +1,14 @@
 package pa2_u2_p7_ec.Pedidos.Infraestructure.Persistence.Repository;
 
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Proveedor;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.ProveedorRepository;
 
@@ -32,5 +37,23 @@ public class ProveedorRepositoryImpl implements ProveedorRepository {
     public void delete(Integer id) {
         Proveedor proveedor = this.read(id);
         this.entityManager.remove(proveedor);
+    }
+
+    @Override
+    public Optional<Proveedor> readByRuc(String ruc) {
+        try {
+            TypedQuery<Proveedor> query = this.entityManager.createQuery(
+                    "SELECT p FROM Proveedor p WHERE p.ruc = :rucVariable", Proveedor.class);
+            query.setParameter("rucVariable", ruc);
+            return Optional.of(query.getSingleResult());
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public List<Proveedor> readAll() {
+        TypedQuery<Proveedor> query = this.entityManager.createQuery("SELECT p FROM Proveedor p", Proveedor.class);
+        return query.getResultList();
     }
 }

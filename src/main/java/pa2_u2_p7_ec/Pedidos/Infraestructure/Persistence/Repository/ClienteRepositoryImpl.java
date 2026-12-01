@@ -1,9 +1,14 @@
 package pa2_u2_p7_ec.Pedidos.Infraestructure.Persistence.Repository;
 
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Cliente;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.ClienteRepository;
 
@@ -32,5 +37,23 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     public void delete(Integer id) {
         Cliente cliente = this.read(id);
         this.entityManager.remove(cliente);
+    }
+
+    @Override
+    public Optional<Cliente> readByCorreo(String correo) {
+        try {
+            TypedQuery<Cliente> query = this.entityManager.createQuery(
+                    "SELECT c FROM Cliente c WHERE c.correo = :correoVariable", Cliente.class);
+            query.setParameter("correoVariable", correo);
+            return Optional.of(query.getSingleResult());
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager.createQuery("SELECT c FROM Cliente c", Cliente.class);
+        return query.getResultList();
     }
 }

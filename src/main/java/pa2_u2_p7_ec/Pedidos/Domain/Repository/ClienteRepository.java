@@ -1,6 +1,8 @@
 package pa2_u2_p7_ec.Pedidos.Domain.Repository;
 
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Cliente;
+import java.util.List;
+import java.util.Optional;
 
 public interface ClienteRepository {
 
@@ -11,4 +13,8 @@ public interface ClienteRepository {
     public void update(Cliente cliente);
 
     public void delete(Integer id);
+
+    public Optional<Cliente> readByCorreo(String correo);
+
+    public List<Cliente> readAll();
 }

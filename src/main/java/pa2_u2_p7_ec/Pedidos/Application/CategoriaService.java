@@ -1,6 +1,9 @@
 package pa2_u2_p7_ec.Pedidos.Application;
 
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -28,5 +31,13 @@ public class CategoriaService {
 
     public void eliminar(Integer id) {
         this.cr.delete(id);
+    }
+
+    public Optional<Categoria> buscarPorNombre(String nombre) {
+        return this.cr.readByNombre(nombre);
+    }
+
+    public List<Categoria> buscarTodos() {
+        return this.cr.readAll();
     }
 }

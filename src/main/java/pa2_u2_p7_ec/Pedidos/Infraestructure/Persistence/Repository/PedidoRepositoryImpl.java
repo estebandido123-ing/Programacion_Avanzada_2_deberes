@@ -1,8 +1,13 @@
 package pa2_u2_p7_ec.Pedidos.Infraestructure.Persistence.Repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Pedido;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.PedidoRepository;
 
@@ -32,6 +37,22 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         Pedido pedido = this.read(id);
         this.entityManager.remove(pedido);
     }
-    
+
+    @Override
+    public Optional<Pedido> readByNumero(String numero) {
+        try {
+            TypedQuery<Pedido> query = this.entityManager.createQuery(
+                    "SELECT p FROM Pedido p WHERE p.numero = :numero", Pedido.class);
+            query.setParameter("numero", numero);
+            return Optional.of(query.getSingleResult());
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public List<Pedido> readAll() {
+        return this.entityManager.createQuery("SELECT p FROM Pedido p", Pedido.class).getResultList();
+    }
 
 }

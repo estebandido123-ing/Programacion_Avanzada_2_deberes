@@ -1,5 +1,8 @@
 package pa2_u2_p7_ec.Pedidos.Domain.Repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Producto;
 
 public interface ProductoRepository {
@@ -11,4 +14,8 @@ public interface ProductoRepository {
     public void update(Producto producto);
 
     public void delete(Integer id);
+
+    public Optional<Producto> readByNombre(String nombre);
+
+    public List<Producto> readAll();
 }

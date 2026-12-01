@@ -1,6 +1,9 @@
 package pa2_u2_p7_ec.Pedidos.Application;
 
 
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -28,5 +31,13 @@ public class FacturaService {
 
     public void eliminar(Integer id) {
         this.fr.delete(id);
+    }
+
+    public Optional<Factura> buscarPorNumero(String numero) {
+        return this.fr.readByNumero(numero);
+    }
+
+    public List<Factura> buscarTodos() {
+        return this.fr.readAll();
     }
 }

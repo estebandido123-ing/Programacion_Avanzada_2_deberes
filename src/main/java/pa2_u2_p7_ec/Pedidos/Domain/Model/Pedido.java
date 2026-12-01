@@ -30,6 +30,9 @@ public class Pedido {
     @Column(name = "pedd_fecha")
     private LocalDateTime fecha;
 
+    @Column(name = "pedd_numero")
+    private String numero;
+
     //getters and setters
 
     
@@ -56,6 +59,14 @@ public class Pedido {
     }
     public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
+    }
+
+    public String getNumero() {
+        return numero;
+    }
+
+    public void setNumero(String numero) {
+        this.numero = numero;
     }
     /* 
     public Pedido(Integer id, String producto, Double precio, LocalDateTime fecha) {
