@@ -1,4 +1,4 @@
-package pa2_u2_p7_ec.Pedidos.Application;
+package pa2_u2_p7_ec.Pedidos.Domain.Model;
 
 
 import jakarta.persistence.Column;
@@ -58,5 +58,10 @@ public class Proveedor {
 
     public void setCiudad(String ciudad) {
         this.ciudad = ciudad;
+    }
+
+    @Override
+    public String toString() {
+        return "Proveedor [id=" + id + ", empresa=" + empresa + ", ruc=" + ruc + ", ciudad=" + ciudad + "]";
     }
 }

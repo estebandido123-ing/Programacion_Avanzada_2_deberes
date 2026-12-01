@@ -4,7 +4,7 @@ package pa2_u2_p7_ec.Pedidos.Infraestructure.Persistence.Repository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import pa2_u2_p7_ec.Pedidos.Application.Proveedor;
+import pa2_u2_p7_ec.Pedidos.Domain.Model.Proveedor;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.ProveedorRepository;
 
 @ApplicationScoped

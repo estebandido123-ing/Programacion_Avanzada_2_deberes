@@ -4,6 +4,7 @@ package pa2_u2_p7_ec.Pedidos.Application;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import pa2_u2_p7_ec.Pedidos.Domain.Model.Proveedor;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.ProveedorRepository;
 
 @ApplicationScoped

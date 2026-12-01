@@ -60,4 +60,9 @@ public class Factura {
     public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
     }
+
+    @Override
+    public String toString() {
+        return "Factura [id=" + id + ", numero=" + numero + ", total=" + total + ", fecha=" + fecha + "]";
+    }
 }

@@ -1,6 +1,6 @@
 package pa2_u2_p7_ec.Pedidos.Domain.Repository;
 
-import pa2_u2_p7_ec.Pedidos.Application.Proveedor;
+import pa2_u2_p7_ec.Pedidos.Domain.Model.Proveedor;
 
 public interface ProveedorRepository {
 
