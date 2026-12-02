@@ -23,5 +23,10 @@ public interface PedidoRepository {
 
     public List<Pedido> readAll();
 
+    public Optional<Pedido> readByNumberNamed(String numero);
+
+    public Optional<Pedido> readByProductoNamed(String producto);
+
+
 
 }

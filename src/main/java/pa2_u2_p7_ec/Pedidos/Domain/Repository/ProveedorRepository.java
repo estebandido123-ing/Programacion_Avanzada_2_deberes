@@ -23,4 +23,9 @@ public interface ProveedorRepository {
     public Optional<Proveedor> readByRucNative(String ruc);
 
     public List<Proveedor> readAllNative();
+
+    // Named Queries
+    public Optional<Proveedor> readByRucNamed(String ruc);
+
+    public Optional<Proveedor> readByCiudadNamed(String ciudad);
 }

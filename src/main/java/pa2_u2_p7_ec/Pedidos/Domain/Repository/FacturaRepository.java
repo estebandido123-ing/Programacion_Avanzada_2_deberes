@@ -23,4 +23,9 @@ public interface FacturaRepository {
     public Optional<Factura> readByNumeroNative(String numero);
 
     public List<Factura> readAllNative();
+
+    // Named Queries
+    public Optional<Factura> readByNumeroNamed(String numero);
+
+    public Optional<Factura> readByTotalNamed(Double total);
 }

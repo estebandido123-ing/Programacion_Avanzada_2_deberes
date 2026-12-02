@@ -23,5 +23,10 @@ public interface CategoriaRepository {
     public Optional<Categoria> readByNombreNative(String nombre);
 
     public List<Categoria> readAllNative();
+
+    // Named Queries
+    public Optional<Categoria> readByNombreNamed(String nombre);
+
+    public Optional<Categoria> readByDescripcionNamed(String descripcion);
 }
 

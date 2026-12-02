@@ -40,4 +40,12 @@ public class PedidoService {
         return this.pr.readAll();
     }
 
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return this.pr.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamed(String producto) {
+        return this.pr.readByProductoNamed(producto);
+    }
+
 }

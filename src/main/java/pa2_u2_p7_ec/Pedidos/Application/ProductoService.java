@@ -49,4 +49,13 @@ public class ProductoService {
     public List<Producto> buscarTodosNative() {
         return this.pr.readAllNative();
     }
+
+    // Named Queries
+    public Optional<Producto> buscarPorNombreNamed(String nombre) {
+        return this.pr.readByNombreNamed(nombre);
+    }
+
+    public Optional<Producto> buscarPorStockNamed(Integer stock) {
+        return this.pr.readByStockNamed(stock);
+    }
 }

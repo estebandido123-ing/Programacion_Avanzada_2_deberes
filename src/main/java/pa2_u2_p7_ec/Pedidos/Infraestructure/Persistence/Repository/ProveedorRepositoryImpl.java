@@ -79,4 +79,28 @@ public class ProveedorRepositoryImpl implements ProveedorRepository {
                 Proveedor.class);
         return myQuery.getResultList();
     }
+
+    @Override
+    public Optional<Proveedor> readByRucNamed(String ruc) {
+        TypedQuery<Proveedor> miQuery = this.entityManager.createNamedQuery("Proveedor.buscarPorRuc", Proveedor.class);
+        miQuery.setParameter("ruc", ruc);
+        List<Proveedor> resultados = miQuery.getResultList();
+        Proveedor proveedor = null;
+        if (!resultados.isEmpty()) {
+            proveedor = resultados.get(0);
+        }
+        return Optional.ofNullable(proveedor);
+    }
+
+    @Override
+    public Optional<Proveedor> readByCiudadNamed(String ciudad) {
+        TypedQuery<Proveedor> miQuery = this.entityManager.createNamedQuery("Proveedor.buscarPorCiudad", Proveedor.class);
+        miQuery.setParameter("ciudad", ciudad);
+        List<Proveedor> resultados = miQuery.getResultList();
+        Proveedor proveedor = null;
+        if (!resultados.isEmpty()) {
+            proveedor = resultados.get(0);
+        }
+        return Optional.ofNullable(proveedor);
+    }
 }

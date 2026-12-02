@@ -125,6 +125,98 @@ public class Main implements QuarkusApplication{
         List<Factura> facturasNative = this.facturaService.buscarTodosNative();
         System.out.println("Todas las Facturas Native: " + facturasNative);
 
+        System.out.println("================ NAMED QUERIES ================");
+
+        // 1. PEDIDO
+        Optional<Pedido> pedidoPorNumero = this.pedidoService.buscarPorNumeroNamed("PED-001");
+        if (pedidoPorNumero.isPresent()) {
+            System.out.println("Pedido (Named por número): " + pedidoPorNumero.get());
+        } else {
+            System.out.println("No se encontró el pedido por número");
+        }
+
+        Optional<Pedido> pedidoPorProducto = this.pedidoService.buscarPorProductoNamed("Computadora2");
+        if (pedidoPorProducto.isPresent()) {
+            System.out.println("Pedido (Named por producto): " + pedidoPorProducto.get());
+        } else {
+            System.out.println("No se encontró el pedido por producto");
+        }
+
+        // 2. CLIENTE
+        Optional<Cliente> clientePorCorreo = this.clienteService.buscarPorCorreoNamed("juan@correo.com");
+        if (clientePorCorreo.isPresent()) {
+            System.out.println("Cliente (Named por correo): " + clientePorCorreo.get());
+        } else {
+            System.out.println("No se encontró el cliente por correo");
+        }
+
+        Optional<Cliente> clientePorNombre = this.clienteService.buscarPorNombreNamed("Juan Perez");
+        if (clientePorNombre.isPresent()) {
+            System.out.println("Cliente (Named por nombre): " + clientePorNombre.get());
+        } else {
+            System.out.println("No se encontró el cliente por nombre");
+        }
+
+        // 3. PRODUCTO
+        Optional<Producto> productoPorNombre = this.productoService.buscarPorNombreNamed("Laptop Asus");
+        if (productoPorNombre.isPresent()) {
+            System.out.println("Producto (Named por nombre): " + productoPorNombre.get());
+        } else {
+            System.out.println("No se encontró el producto por nombre");
+        }
+
+        Optional<Producto> productoPorStock = this.productoService.buscarPorStockNamed(15);
+        if (productoPorStock.isPresent()) {
+            System.out.println("Producto (Named por stock): " + productoPorStock.get());
+        } else {
+            System.out.println("No se encontró el producto por stock");
+        }
+
+        // 4. CATEGORIA
+        Optional<Categoria> categoriaPorNombre = this.categoriaService.buscarPorNombreNamed("Tecnologia");
+        if (categoriaPorNombre.isPresent()) {
+            System.out.println("Categoria (Named por nombre): " + categoriaPorNombre.get());
+        } else {
+            System.out.println("No se encontró la categoría por nombre");
+        }
+
+        Optional<Categoria> categoriaPorDesc = this.categoriaService.buscarPorDescripcionNamed("Equipos de computo y accesorios");
+        if (categoriaPorDesc.isPresent()) {
+            System.out.println("Categoria (Named por descripción): " + categoriaPorDesc.get());
+        } else {
+            System.out.println("No se encontró la categoría por descripción");
+        }
+
+        // 5. PROVEEDOR
+        Optional<Proveedor> proveedorPorRuc = this.proveedorService.buscarPorRucNamed("1790012345001");
+        if (proveedorPorRuc.isPresent()) {
+            System.out.println("Proveedor (Named por RUC): " + proveedorPorRuc.get());
+        } else {
+            System.out.println("No se encontró el proveedor por RUC");
+        }
+
+        Optional<Proveedor> proveedorPorCiudad = this.proveedorService.buscarPorCiudadNamed("Quito");
+        if (proveedorPorCiudad.isPresent()) {
+            System.out.println("Proveedor (Named por ciudad): " + proveedorPorCiudad.get());
+        } else {
+            System.out.println("No se encontró el proveedor por ciudad");
+        }
+
+        // 6. FACTURA
+        Optional<Factura> facturaPorNumero = this.facturaService.buscarPorNumeroNamed("001-001-000001");
+        if (facturaPorNumero.isPresent()) {
+            System.out.println("Factura (Named por número): " + facturaPorNumero.get());
+        } else {
+            System.out.println("No se encontró la factura por número");
+        }
+
+        Optional<Factura> facturaPorTotal = this.facturaService.buscarPorTotalNamed(850.50);
+        if (facturaPorTotal.isPresent()) {
+            System.out.println("Factura (Named por total): " + facturaPorTotal.get());
+        } else {
+            System.out.println("No se encontró la factura por total");
+        }
+
        return 0;
     }
 

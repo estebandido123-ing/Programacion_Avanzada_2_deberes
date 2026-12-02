@@ -7,6 +7,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+
+@NamedQueries({
+    @NamedQuery(name = "Categoria.buscarPorNombre", query = "SELECT c FROM Categoria c WHERE c.nombre = :nombre"),
+    @NamedQuery(name = "Categoria.buscarPorDescripcion", query = "SELECT c FROM Categoria c WHERE c.descripcion = :descripcion")
+})
 
 @Entity
 @Table(name = "categorias")

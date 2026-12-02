@@ -9,6 +9,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+
+@NamedQueries({
+    @NamedQuery(name = "Factura.buscarPorNumero", query = "SELECT f FROM Factura f WHERE f.numero = :numero"),
+    @NamedQuery(name = "Factura.buscarPorTotal", query = "SELECT f FROM Factura f WHERE f.total = :total")
+})
 
 @Entity
 @Table(name = "facturas")

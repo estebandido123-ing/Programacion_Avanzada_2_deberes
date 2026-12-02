@@ -49,4 +49,13 @@ public class FacturaService {
     public List<Factura> buscarTodosNative() {
         return this.fr.readAllNative();
     }
+
+    // Named Queries
+    public Optional<Factura> buscarPorNumeroNamed(String numero) {
+        return this.fr.readByNumeroNamed(numero);
+    }
+
+    public Optional<Factura> buscarPorTotalNamed(Double total) {
+        return this.fr.readByTotalNamed(total);
+    }
 }

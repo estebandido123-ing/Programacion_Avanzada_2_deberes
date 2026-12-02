@@ -23,4 +23,9 @@ public interface ProductoRepository {
     public Optional<Producto> readByNombreNative(String nombre);
 
     public List<Producto> readAllNative();
+
+    // Named Queries
+    public Optional<Producto> readByNombreNamed(String nombre);
+
+    public Optional<Producto> readByStockNamed(Integer stock);
 }
