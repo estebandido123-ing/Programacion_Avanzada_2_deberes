@@ -28,4 +28,9 @@ public interface ProveedorRepository {
     public Optional<Proveedor> readByRucNamed(String ruc);
 
     public Optional<Proveedor> readByCiudadNamed(String ciudad);
+
+    // Named Native Queries
+    public Optional<Proveedor> readByRucNamedNative(String ruc);
+
+    public Optional<Proveedor> readByEmpresaNamedNative(String empresa);
 }

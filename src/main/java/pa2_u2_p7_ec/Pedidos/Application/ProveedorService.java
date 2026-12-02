@@ -58,4 +58,13 @@ public class ProveedorService {
     public Optional<Proveedor> buscarPorCiudadNamed(String ciudad) {
         return this.pr.readByCiudadNamed(ciudad);
     }
+
+    // Named Native Queries
+    public Optional<Proveedor> buscarPorRucNamedNative(String ruc) {
+        return this.pr.readByRucNamedNative(ruc);
+    }
+
+    public Optional<Proveedor> buscarPorEmpresaNamedNative(String empresa) {
+        return this.pr.readByEmpresaNamedNative(empresa);
+    }
 }

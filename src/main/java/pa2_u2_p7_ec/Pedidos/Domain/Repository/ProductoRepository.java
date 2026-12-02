@@ -28,4 +28,9 @@ public interface ProductoRepository {
     public Optional<Producto> readByNombreNamed(String nombre);
 
     public Optional<Producto> readByStockNamed(Integer stock);
+
+    // Named Native Queries
+    public Optional<Producto> readByNombreNamedNative(String nombre);
+
+    public Optional<Producto> readByPrecioNamedNative(double precio);
 }

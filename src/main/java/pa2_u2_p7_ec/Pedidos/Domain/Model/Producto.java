@@ -6,14 +6,22 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 
+
 @NamedQueries({
     @NamedQuery(name = "Producto.buscarPorNombre", query = "SELECT p FROM Producto p WHERE p.nombre = :nombre"),
     @NamedQuery(name = "Producto.buscarPorStock", query = "SELECT p FROM Producto p WHERE p.stock = :stock")
+})
+
+@NamedNativeQueries({
+    @NamedNativeQuery(name = "Producto.buscarPorNombreNamedNative",query = "SELECT * FROM productos p WHERE p.prod_nombre = :nombre", resultClass = Producto.class),
+    @NamedNativeQuery(name = "Producto.buscarPorPrecioNamedNative",query = "SELECT * FROM productos p WHERE p.prod_precio = :precio",resultClass = Producto.class)
 })
 
 

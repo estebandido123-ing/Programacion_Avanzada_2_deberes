@@ -27,4 +27,9 @@ public interface ClienteRepository {
     public Optional<Cliente> readByCorreoNamed(String correo);
 
     public Optional<Cliente> readByNombreNamed(String nombre);
+
+    // Named Native Queries
+    public Optional<Cliente> readByCorreoNamedNative(String correo);
+
+    public Optional<Cliente> readByNombreNamedNative(String nombre);
 }

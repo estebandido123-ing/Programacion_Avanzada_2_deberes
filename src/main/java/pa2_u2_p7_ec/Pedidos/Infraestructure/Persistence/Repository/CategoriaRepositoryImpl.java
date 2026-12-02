@@ -103,5 +103,29 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
         }
         return Optional.ofNullable(categoria);
     }
+
+    @Override
+    public Optional<Categoria> readByNombreNamedNative(String nombre) {
+        TypedQuery<Categoria> miQuery = this.entityManager.createNamedQuery("Categoria.buscarPorNombreNamedNative", Categoria.class);
+        miQuery.setParameter("nombre", nombre);
+        List<Categoria> resultados = miQuery.getResultList();
+        Categoria categoria = null;
+        if (!resultados.isEmpty()) {
+            categoria = resultados.get(0);
+        }
+        return Optional.ofNullable(categoria);
+    }
+
+    @Override
+    public Optional<Categoria> readByDescripcionNamedNative(String descripcion) {
+        TypedQuery<Categoria> miQuery = this.entityManager.createNamedQuery("Categoria.buscarPorDescripcionNamedNative", Categoria.class);
+        miQuery.setParameter("descripcion", descripcion);
+        List<Categoria> resultados = miQuery.getResultList();
+        Categoria categoria = null;
+        if (!resultados.isEmpty()) {
+            categoria = resultados.get(0);
+        }
+        return Optional.ofNullable(categoria);
+    }
     
 }

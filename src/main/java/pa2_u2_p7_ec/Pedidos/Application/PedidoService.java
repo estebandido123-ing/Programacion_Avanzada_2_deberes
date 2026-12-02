@@ -48,4 +48,12 @@ public class PedidoService {
         return this.pr.readByProductoNamed(producto);
     }
 
+    public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
+        return this.pr.readByNumberNamedNative(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
+        return this.pr.readByProductNamedNative(producto);
+    }
+
 }
