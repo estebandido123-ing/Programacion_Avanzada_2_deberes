@@ -40,4 +40,13 @@ public class ClienteService {
     public List<Cliente> buscarTodos() {
         return this.cr.readAll();
     }
+
+    // Native Query
+    public Optional<Cliente> buscarPorCorreoNative(String correo) {
+        return this.cr.readByCorreoNative(correo);
+    }
+
+    public List<Cliente> buscarTodosNative() {
+        return this.cr.readAllNative();
+    }
 }

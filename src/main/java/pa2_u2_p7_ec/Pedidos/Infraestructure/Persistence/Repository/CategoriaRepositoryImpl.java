@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Categoria;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.CategoriaRepository;
@@ -55,6 +56,28 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
     public List<Categoria> readAll() {
         TypedQuery<Categoria> query = this.entityManager.createQuery("SELECT c FROM Categoria c", Categoria.class);
         return query.getResultList();
+    }
+
+    @Override
+    public Optional<Categoria> readByNombreNative(String nombre) {
+        try {
+            Query myQuery = this.entityManager.createNativeQuery(
+                    "SELECT * FROM categorias c WHERE c.catg_nombre = :nombre",
+                    Categoria.class);
+            myQuery.setParameter("nombre", nombre);
+            Categoria categoria = (Categoria) myQuery.getSingleResult();
+            return Optional.ofNullable(categoria);
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
+    
+    @Override
+    public List<Categoria> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM categorias",
+                Categoria.class);
+        return myQuery.getResultList();
     }
     
 }

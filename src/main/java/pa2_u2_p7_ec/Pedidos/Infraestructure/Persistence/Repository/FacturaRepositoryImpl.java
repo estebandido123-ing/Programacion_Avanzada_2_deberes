@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Factura;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.FacturaRepository;
@@ -55,5 +56,27 @@ public class FacturaRepositoryImpl implements FacturaRepository {
     public List<Factura> readAll() {
         TypedQuery<Factura> query = this.entityManager.createQuery("SELECT f FROM Factura f", Factura.class);
         return query.getResultList();
+    }
+
+    @Override
+    public Optional<Factura> readByNumeroNative(String numero) {
+        try {
+            Query myQuery = this.entityManager.createNativeQuery(
+                    "SELECT * FROM facturas f WHERE f.fact_numero = :numero",
+                    Factura.class);
+            myQuery.setParameter("numero", numero);
+            Factura factura = (Factura) myQuery.getSingleResult();
+            return Optional.ofNullable(factura);
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public List<Factura> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM facturas",
+                Factura.class);
+        return myQuery.getResultList();
     }
 }

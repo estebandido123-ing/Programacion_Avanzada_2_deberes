@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Producto;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.ProductoRepository;
@@ -55,5 +56,27 @@ public class ProductoRepositoryImpl implements ProductoRepository {
     public List<Producto> readAll() {
         TypedQuery<Producto> query = this.entityManager.createQuery("SELECT p FROM Producto p", Producto.class);
         return query.getResultList();
+    }
+
+    @Override
+    public Optional<Producto> readByNombreNative(String nombre) {
+        try {
+            Query myQuery = this.entityManager.createNativeQuery(
+                    "SELECT * FROM productos p WHERE p.prod_nombre = :nombre",
+                    Producto.class);
+            myQuery.setParameter("nombre", nombre);
+            Producto producto = (Producto) myQuery.getSingleResult();
+            return Optional.ofNullable(producto);
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public List<Producto> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM productos",
+                Producto.class);
+        return myQuery.getResultList();
     }
 }

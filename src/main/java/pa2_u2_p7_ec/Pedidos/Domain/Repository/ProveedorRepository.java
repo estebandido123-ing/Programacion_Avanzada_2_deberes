@@ -18,4 +18,9 @@ public interface ProveedorRepository {
     public Optional<Proveedor> readByRuc(String ruc);
 
     public List<Proveedor> readAll();
+
+    // Native Query
+    public Optional<Proveedor> readByRucNative(String ruc);
+
+    public List<Proveedor> readAllNative();
 }

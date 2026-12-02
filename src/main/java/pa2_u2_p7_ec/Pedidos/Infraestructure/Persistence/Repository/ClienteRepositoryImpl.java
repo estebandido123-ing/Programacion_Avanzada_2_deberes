@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Cliente;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.ClienteRepository;
@@ -55,5 +56,27 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     public List<Cliente> readAll() {
         TypedQuery<Cliente> query = this.entityManager.createQuery("SELECT c FROM Cliente c", Cliente.class);
         return query.getResultList();
+    }
+
+    @Override
+    public Optional<Cliente> readByCorreoNative(String correo) {
+        try {
+            Query myQuery = this.entityManager.createNativeQuery(
+                    "SELECT * FROM clientes c WHERE c.clie_correo = :correo",
+                    Cliente.class);
+            myQuery.setParameter("correo", correo);
+            Cliente cliente = (Cliente) myQuery.getSingleResult();
+            return Optional.ofNullable(cliente);
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public List<Cliente> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes",
+                Cliente.class);
+        return myQuery.getResultList();
     }
 }

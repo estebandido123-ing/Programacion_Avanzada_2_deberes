@@ -40,4 +40,13 @@ public class CategoriaService {
     public List<Categoria> buscarTodos() {
         return this.cr.readAll();
     }
+
+    // Native Query
+    public Optional<Categoria> buscarPorNombreNative(String nombre) {
+        return this.cr.readByNombreNative(nombre);
+    }
+
+    public List<Categoria> buscarTodosNative() {
+        return this.cr.readAllNative();
+    }
 }

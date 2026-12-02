@@ -40,4 +40,13 @@ public class ProveedorService {
     public List<Proveedor> buscarTodos() {
         return this.pr.readAll();
     }
+
+    // Native Query
+    public Optional<Proveedor> buscarPorRucNative(String ruc) {
+        return this.pr.readByRucNative(ruc);
+    }
+
+    public List<Proveedor> buscarTodosNative() {
+        return this.pr.readAllNative();
+    }
 }

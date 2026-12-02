@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import pa2_u2_p7_ec.Pedidos.Domain.Model.Proveedor;
 import pa2_u2_p7_ec.Pedidos.Domain.Repository.ProveedorRepository;
@@ -55,5 +56,27 @@ public class ProveedorRepositoryImpl implements ProveedorRepository {
     public List<Proveedor> readAll() {
         TypedQuery<Proveedor> query = this.entityManager.createQuery("SELECT p FROM Proveedor p", Proveedor.class);
         return query.getResultList();
+    }
+
+    @Override
+    public Optional<Proveedor> readByRucNative(String ruc) {
+        try {
+            Query myQuery = this.entityManager.createNativeQuery(
+                    "SELECT * FROM proveedores p WHERE p.prov_ruc = :ruc",
+                    Proveedor.class);
+            myQuery.setParameter("ruc", ruc);
+            Proveedor proveedor = (Proveedor) myQuery.getSingleResult();
+            return Optional.ofNullable(proveedor);
+        } catch (NoResultException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public List<Proveedor> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM proveedores",
+                Proveedor.class);
+        return myQuery.getResultList();
     }
 }
